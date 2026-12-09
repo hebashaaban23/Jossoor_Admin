@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جسور CRM — ابدأ تجربتك المجانية</title>
+<style>
+  :root { --brand:#d97706; --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --ok:#15803d; --err:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:460px; margin:48px auto; padding:0 16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px; }
+  h1 { font-size:22px; margin:0 0 6px; }
+  p.lead { color:var(--muted); margin:0 0 22px; font-size:14px; }
+  label { display:block; font-size:13px; font-weight:600; margin:14px 0 6px; }
+  input { width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px; font-size:15px; }
+  input:focus { outline:2px solid #fde68a; border-color:var(--brand); }
+  .sub { display:flex; direction:ltr; }
+  .sub input { border-radius:8px 0 0 8px; text-align:left; }
+  .sub span { padding:10px 12px; background:#f3f4f6; border:1px solid var(--line); border-left:0; border-radius:0 8px 8px 0; color:var(--muted); font-size:14px; white-space:nowrap; }
+  .hint { font-size:12px; margin-top:6px; min-height:16px; }
+  .hint.ok { color:var(--ok); } .hint.err { color:var(--err); }
+  button { width:100%; margin-top:22px; padding:12px; border:0; border-radius:8px; background:var(--brand); color:#fff; font-size:16px; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.6; cursor:default; }
+  .msg { padding:12px; border-radius:8px; font-size:14px; margin-top:16px; display:none; }
+  .msg.err { display:block; background:#fef2f2; color:var(--err); }
+  .center { text-align:center; }
+  .spinner { width:36px; height:36px; border:4px solid #fde68a; border-top-color:var(--brand); border-radius:50%; margin:18px auto; animation:spin 1s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  .hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+  a.btn { display:inline-block; margin-top:16px; padding:12px 20px; background:var(--brand); color:#fff; border-radius:8px; text-decoration:none; font-weight:600; }
+</style>
+</head>
+<body>
+<div class="wrap"><div class="card">
+
+{% if state == "creating" %}
+  <div class="center" id="creating">
+    <h1>جاري تجهيز نظامك…</h1>
+    <p class="lead">بنجهّز <b dir="ltr">{{ site }}</b>. ده بياخد دقيقة أو اتنين.</p>
+    <div class="spinner"></div>
+    <p class="lead" id="creating-note">هيوصلك إيميل فيه لينك تعمل منه كلمة السر أول ما يخلص.</p>
+  </div>
+  <script>
+    (function poll(){
+      fetch("/api/method/jossoor_admin.signup.provision_status?site=" + encodeURIComponent({{ site|tojson }}))
+        .then(r => r.json()).then(r => {
+          const s = (r.message || {}).status;
+          const box = document.getElementById("creating");
+          if (s === "ready") {
+            box.innerHTML = '<h1>نظامك جاهز 🎉</h1><p class="lead">بعتنالك إيميل فيه لينك تعمل منه كلمة السر.</p><a class="btn" href="' + r.message.url + '">افتح جسور CRM</a>';
+          } else if (s === "failed") {
+            box.innerHTML = '<h1>حصلت مشكلة</h1><p class="lead">فريقنا اتبلّغ وهيتواصل معاك{% if support_email %} — أو ابعت لـ <span dir="ltr">{{ support_email }}</span>{% endif %}.</p>';
+          } else { setTimeout(poll, 4000); }
+        }).catch(() => setTimeout(poll, 6000));
+    })();
+  </script>
+
+{% elif state == "invalid" %}
+  <div class="center">
+    <h1>اللينك ده مش شغال</h1>
+    <p class="lead">ممكن يكون اتستخدم قبل كده أو مدته خلصت. سجّل تاني من <a href="/signup">هنا</a>.</p>
+  </div>
+
+{% elif not signup_enabled %}
+  <div class="center">
+    <h1>التسجيل مقفول حالياً</h1>
+    <p class="lead">{% if support_email %}تواصل معانا على <span dir="ltr">{{ support_email }}</span>{% endif %}</p>
+  </div>
+
+{% else %}
+  <div id="form-box">
+    <h1>ابدأ تجربتك المجانية</h1>
+    <p class="lead">نظام CRM لشركتك على رابط خاص بيك، في أقل من دقيقتين.</p>
+    <form id="signup" novalidate>
+      <label for="company_name">اسم الشركة</label>
+      <input id="company_name" name="company_name" required maxlength="140" autocomplete="organization">
+
+      <label for="subdomain">رابط النظام</label>
+      <div class="sub"><input id="subdomain" name="subdomain" required maxlength="30" autocomplete="off" spellcheck="false" placeholder="yourcompany"><span>.{{ domain }}</span></div>
+      <div class="hint" id="sub-hint"></div>
+
+      <label for="full_name">اسمك</label>
+      <input id="full_name" name="full_name" required maxlength="140" autocomplete="name">
+
+      <label for="email">الإيميل</label>
+      <input id="email" name="email" type="email" required autocomplete="email" dir="ltr">
+
+      <label for="phone">الموبايل</label>
+      <input id="phone" name="phone" type="tel" maxlength="30" autocomplete="tel" dir="ltr">
+
+      <div class="hp" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
+
+      <button type="submit" id="submit">إنشاء حسابي</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+  <div id="sent" class="center" style="display:none">
+    <h1>راجع إيميلك 📩</h1>
+    <p class="lead">بعتنالك لينك تأكيد. اضغط عليه وهنبدأ نجهّز نظامك على طول.</p>
+  </div>
+
+  <script>
+  (function () {
+    const $ = (id) => document.getElementById(id);
+    const sub = $("subdomain"), hint = $("sub-hint"), msg = $("msg"), btn = $("submit");
+    let timer;
+
+    function suggest() {
+      if (sub.dataset.touched) return;
+      sub.value = $("company_name").value.toLowerCase().normalize("NFKD")
+        .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").replace(/^[0-9-]+/, "").slice(0, 30);
+      check();
+    }
+    function check() {
+      clearTimeout(timer);
+      const v = sub.value.trim().toLowerCase();
+      if (!v) { hint.textContent = ""; return; }
+      timer = setTimeout(() => {
+        fetch("/api/method/jossoor_admin.signup.check_subdomain?subdomain=" + encodeURIComponent(v))
+          .then(r => r.json()).then(r => {
+            const m = r.message || {};
+            hint.className = "hint " + (m.ok ? "ok" : "err");
+            hint.textContent = m.ok ? "✓ " + m.site : (m.message || "");
+          });
+      }, 350);
+    }
+    $("company_name").addEventListener("input", suggest);
+    sub.addEventListener("input", () => { sub.dataset.touched = 1; sub.value = sub.value.toLowerCase(); check(); });
+
+    $("signup").addEventListener("submit", (e) => {
+      e.preventDefault();
+      msg.className = "msg"; btn.disabled = true;
+      const body = new URLSearchParams(new FormData(e.target));
+      fetch("/api/method/jossoor_admin.signup.signup", { method: "POST", body })
+        .then(async (r) => {
+          const data = await r.json().catch(() => ({}));
+          if (r.ok) { $("form-box").style.display = "none"; $("sent").style.display = "block"; return; }
+          let text = "حصلت مشكلة، حاول تاني.";
+          try { text = JSON.parse(JSON.parse(data._server_messages)[0]).message; } catch (_) {}
+          if (r.status === 429) text = "محاولات كتير. حاول تاني بعد شوية.";
+          msg.textContent = text; msg.className = "msg err";
+        })
+        .catch(() => { msg.textContent = "مفيش اتصال. حاول تاني."; msg.className = "msg err"; })
+        .finally(() => { btn.disabled = false; });
+    });
+  })();
+  </script>
+{% endif %}
+
+</div></div>
+</body>
+</html>

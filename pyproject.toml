@@ -1,0 +1,15 @@
+[project]
+name = "jossoor_admin"
+authors = [{ name = "Jossoor", email = "admin@jossoor.com" }]
+description = "Jossoor CRM SaaS control panel: sign-up, one site per customer, plans and lifecycle"
+requires-python = ">=3.10"
+readme = "README.md"
+dynamic = ["version"]
+dependencies = []
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.40.4,<17.0.0"

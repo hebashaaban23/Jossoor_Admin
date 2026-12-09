@@ -1,0 +1,136 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 05:10:00.000000",
+ "modified": "2026-12-09 06:55:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Jossoor Admin",
+ "name": "Jossoor Settings",
+ "naming_rule": "",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "field_order": [
+  "domain",
+  "signup_enabled",
+  "default_plan",
+  "support_email",
+  "column_break_a",
+  "bench_command",
+  "db_root_password",
+  "section_template",
+  "template_site",
+  "template_sql",
+  "template_backup_on",
+  "section_website",
+  "website_api_key",
+  "section_reserved",
+  "reserved_subdomains"
+ ],
+ "fields": [
+  {
+   "fieldname": "domain",
+   "fieldtype": "Data",
+   "label": "Domain",
+   "reqd": 1,
+   "default": "jossoor.com",
+   "description": "Customer sites are &lt;subdomain&gt;.&lt;domain&gt;. Use localhost on a laptop."
+  },
+  {
+   "fieldname": "signup_enabled",
+   "fieldtype": "Check",
+   "label": "Public Sign-up Enabled",
+   "default": "1"
+  },
+  {
+   "fieldname": "default_plan",
+   "fieldtype": "Link",
+   "label": "Default Plan",
+   "options": "Jossoor Plan"
+  },
+  {
+   "fieldname": "support_email",
+   "fieldtype": "Data",
+   "label": "Support Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "bench_command",
+   "fieldtype": "Data",
+   "label": "Bench Command",
+   "default": "bench",
+   "description": "Full path if bench is not on the worker's PATH."
+  },
+  {
+   "fieldname": "db_root_password",
+   "fieldtype": "Password",
+   "label": "DB Root Password",
+   "description": "MariaDB root password for bench new-site. Empty: root_password from common_site_config is used."
+  },
+  {
+   "fieldname": "section_template",
+   "fieldtype": "Section Break",
+   "label": "Template"
+  },
+  {
+   "fieldname": "template_site",
+   "fieldtype": "Data",
+   "label": "Template Site",
+   "description": "A site with Jossoor CRM set up the way every new customer should start."
+  },
+  {
+   "fieldname": "template_sql",
+   "fieldtype": "Data",
+   "label": "Template Backup",
+   "read_only": 1
+  },
+  {
+   "fieldname": "template_backup_on",
+   "fieldtype": "Datetime",
+   "label": "Template Backup Taken On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_website",
+   "fieldtype": "Section Break",
+   "label": "Website Integration"
+  },
+  {
+   "fieldname": "website_api_key",
+   "fieldtype": "Password",
+   "label": "Website API Key",
+   "description": "Secret the jossoor.com website sends in the X-Jossoor-Key header to jossoor_admin.signup.website_signup. Empty: that endpoint is closed."
+  },
+  {
+   "fieldname": "section_reserved",
+   "fieldtype": "Section Break",
+   "label": "Reserved"
+  },
+  {
+   "fieldname": "reserved_subdomains",
+   "fieldtype": "Small Text",
+   "label": "Reserved Sub-domains",
+   "default": "www\nadmin\napi\nmail\napp\ntemplate\nstaging\ndev\ntest\nsupport\nhelp\nblog",
+   "description": "One per line. Nobody can sign up with these."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "email": 1,
+   "print": 1
+  }
+ ],
+ "issingle": 1
+}

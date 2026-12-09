@@ -1,0 +1,9 @@
+<div dir="rtl" style="font-family:Tahoma,Arial,sans-serif;font-size:15px;color:#1f2937;line-height:1.7">
+  <p>أهلاً {{ full_name }}،</p>
+  <p>نظام جسور CRM الخاص بـ <b>{{ company_name }}</b> جاهز على:</p>
+  <p dir="ltr" style="text-align:right"><a href="{{ site_url }}">{{ site_url }}</a></p>
+  <p>اعمل كلمة السر بتاعتك من هنا، وبعدها ادخل بالإيميل ده:</p>
+  <p><a href="{{ password_link }}" style="display:inline-block;padding:12px 22px;background:#d97706;color:#fff;border-radius:8px;text-decoration:none;font-weight:bold">اعمل كلمة السر</a></p>
+  {% if trial_ends_on %}<p>الفترة التجريبية لحد <b>{{ frappe.utils.formatdate(trial_ends_on) }}</b>.</p>{% endif %}
+  {% if support_email %}<p style="color:#6b7280;font-size:13px">لأي سؤال: <span dir="ltr">{{ support_email }}</span></p>{% endif %}
+</div>

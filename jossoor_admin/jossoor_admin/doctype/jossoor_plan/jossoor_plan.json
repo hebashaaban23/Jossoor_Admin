@@ -1,0 +1,131 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-09 05:10:00.000000",
+ "modified": "2026-12-09 06:10:00.000000",
+ "modified_by": "Administrator",
+ "owner": "Administrator",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "module": "Jossoor Admin",
+ "name": "Jossoor Plan",
+ "naming_rule": "By fieldname",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "links": [],
+ "field_order": [
+  "plan_name",
+  "is_active",
+  "price_monthly",
+  "currency",
+  "column_break_a",
+  "trial_days",
+  "max_users",
+  "section_features",
+  "whatsapp_official",
+  "facebook_leads",
+  "column_break_f",
+  "advanced_reports",
+  "mobile_app",
+  "features"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan Name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Active",
+   "default": "1",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "price_monthly",
+   "fieldtype": "Float",
+   "label": "Monthly Price",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Select",
+   "label": "Currency",
+   "options": "EGP\nSAR\nUSD",
+   "default": "EGP"
+  },
+  {
+   "fieldname": "column_break_a",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "trial_days",
+   "fieldtype": "Int",
+   "label": "Trial Days",
+   "default": "14"
+  },
+  {
+   "fieldname": "max_users",
+   "fieldtype": "Int",
+   "label": "Max Users",
+   "default": "5",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "section_features",
+   "fieldtype": "Section Break",
+   "label": "Features"
+  },
+  {
+   "fieldname": "whatsapp_official",
+   "fieldtype": "Check",
+   "label": "Official WhatsApp (Meta)"
+  },
+  {
+   "fieldname": "facebook_leads",
+   "fieldtype": "Check",
+   "label": "Facebook Lead Ads Sync"
+  },
+  {
+   "fieldname": "column_break_f",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "advanced_reports",
+   "fieldtype": "Check",
+   "label": "Advanced Reports"
+  },
+  {
+   "fieldname": "mobile_app",
+   "fieldtype": "Check",
+   "label": "Mobile App"
+  },
+  {
+   "fieldname": "features",
+   "fieldtype": "Small Text",
+   "label": "Other Features",
+   "description": "Extra feature keys, one per line."
+  }
+ ],
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1,
+   "share": 1
+  }
+ ],
+ "autoname": "field:plan_name",
+ "title_field": "plan_name"
+}
