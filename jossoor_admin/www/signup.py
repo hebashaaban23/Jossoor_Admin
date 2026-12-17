@@ -12,6 +12,8 @@ def get_context(context):
 	context.domain = settings.domain
 	context.signup_enabled = settings.signup_enabled
 	context.support_email = settings.support_email
+	# A signed-in visitor (e.g. an admin testing the page) must send the session's CSRF token with the POST.
+	context.csrf_token = frappe.sessions.get_csrf_token() if frappe.session.user != "Guest" else ""
 	# Both come from the URL and are printed in the page: allow known values only.
 	state = frappe.form_dict.get("state") or ""
 	site = (frappe.form_dict.get("site") or "").lower()

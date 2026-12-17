@@ -36,8 +36,8 @@ def site_name_for(subdomain: str) -> str:
 
 
 def site_url(site: str) -> str:
-	"""https in production; http with the dev port for *.localhost on a laptop."""
-	if site.endswith("localhost"):
+	"""https in production; http with the dev port on a laptop (*.localhost, or *.<ip>.nip.io for phones)."""
+	if site.endswith(("localhost", ".nip.io", ".sslip.io")):  # laptop, or a phone on the same Wi-Fi
 		port = frappe.conf.get("webserver_port")
 		return f"http://{site}:{port}" if port else f"http://{site}"
 	return f"https://{site}"

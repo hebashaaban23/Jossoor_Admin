@@ -132,10 +132,16 @@
       e.preventDefault();
       msg.className = "msg"; btn.disabled = true;
       const body = new URLSearchParams(new FormData(e.target));
-      fetch("/api/method/jossoor_admin.signup.signup", { method: "POST", body })
+      fetch("/api/method/jossoor_admin.signup.signup", { method: "POST", body, headers: { "X-Frappe-CSRF-Token": {{ csrf_token|tojson }} } })
         .then(async (r) => {
           const data = await r.json().catch(() => ({}));
-          if (r.ok) { $("form-box").style.display = "none"; $("sent").style.display = "block"; return; }
+          if (r.ok) {
+            $("form-box").style.display = "none"; $("sent").style.display = "block";
+            // Developer mode without an Email Account: the server hands the link back, show it.
+            const dev = (data.message || {}).dev_verify_link;
+            if (dev) $("sent").insertAdjacentHTML("beforeend", '<p class="lead" dir="ltr">Dev mode (no e-mail account): <a href="' + dev + '">confirm link</a></p>');
+            return;
+          }
           let text = "حصلت مشكلة، حاول تاني.";
           try { text = JSON.parse(JSON.parse(data._server_messages)[0]).message; } catch (_) {}
           if (r.status === 429) text = "محاولات كتير. حاول تاني بعد شوية.";
