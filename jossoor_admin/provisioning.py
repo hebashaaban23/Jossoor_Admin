@@ -50,7 +50,7 @@ def validate_subdomain(subdomain: str, exclude: str | None = None) -> str:
 		frappe.throw(
 			_("Use 3 to 30 characters: lower-case English letters, digits and hyphens, starting with a letter.")
 		)
-	reserved = {r.strip().lower() for r in (settings().reserved_subdomains or "").splitlines() if r.strip()}
+	reserved = {r.strip().lower() for r in re.split(r"[,\s]+", settings().reserved_subdomains or "") if r.strip()}
 	if subdomain in reserved:
 		frappe.throw(_("This name is reserved. Please choose another one."))
 	filters = {"subdomain": subdomain}
@@ -131,7 +131,9 @@ def refresh_template_backup():
 
 
 def take_template_backup():
-	site = settings().template_site.strip()
+	site = (settings().template_site or "").strip()
+	if not site:
+		frappe.throw(_("Set Template Site in Jossoor Settings first."))
 	run_bench("--site", site, "backup")
 	backups = sorted(
 		glob.glob(os.path.join(_site_path(site), "private", "backups", "*-database.sql.gz")),
